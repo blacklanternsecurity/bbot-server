@@ -9,7 +9,11 @@ class TestAppletCloud(BaseAppletTest):
         assert len(cloudcheck_result) >= 1
         providers = [r["provider"] for r in cloudcheck_result]
         assert any("Microsoft" in p for p in providers)
-        assert all(r["provider_type"] == "cloud" for r in cloudcheck_result)
+        # cloudcheck's live provider data can match other providers too (Azure IPs also
+        # match GitHub, tagged "cdn"), so only Microsoft's type is pinned
+        microsoft = [r for r in cloudcheck_result if r["provider"] == "Microsoft"]
+        assert microsoft and all(r["provider_type"] == "cloud" for r in microsoft)
+        assert all(isinstance(r["provider_type"], str) and r["provider_type"] for r in cloudcheck_result)
 
         cloud_providers = await self.bbot_server.get_cloud_providers_for_asset("cname.evilcorp.com")
         assert len(cloud_providers) >= 1
