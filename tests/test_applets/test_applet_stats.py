@@ -2,10 +2,10 @@ import asyncio
 from bbot_server.modules.targets.targets_models import CreateTarget
 
 
-# Cloud provider counts come from cloudcheck, which downloads its provider data at
-# runtime from cloudcheck's stable branch. They change whenever that data changes
-# (e.g. Azure IPs also matching GitHub), so they are checked for shape and for the
-# providers the test data is built around, not for exact counts.
+# Cloud provider counts come from cloudcheck: they depend on its provider data, which it
+# downloads at runtime, and on its version (11.1.0, the last release for Python 3.10,
+# also tags every host under a domain where one tenant is listed, e.g. *.azure.com as
+# GitHub). They are checked for shape and for the providers every version agrees on.
 def without_cloud_providers(stats):
     return {k: v for k, v in stats.items() if k != "cloud_providers"}
 
@@ -125,7 +125,7 @@ async def test_applet_stats(bbot_server, bbot_events):
         }
         stats_by_target_ok = without_cloud_providers(
             stats_by_target
-        ) == expected_stats_by_target and cloud_providers_ok(stats_by_target, {"Amazon", "Microsoft"})
+        ) == expected_stats_by_target and cloud_providers_ok(stats_by_target, {"Amazon"})
 
         # by domain
         stats_by_domain = await bbot_server.get_stats(domain="www2.evilcorp.com")
@@ -169,6 +169,6 @@ async def test_applet_stats(bbot_server, bbot_events):
     assert without_cloud_providers(global_stats) == expected_global_stats
     assert cloud_providers_ok(global_stats, {"Amazon", "Microsoft"}), global_stats.get("cloud_providers")
     assert without_cloud_providers(stats_by_target) == expected_stats_by_target
-    assert cloud_providers_ok(stats_by_target, {"Amazon", "Microsoft"}), stats_by_target.get("cloud_providers")
+    assert cloud_providers_ok(stats_by_target, {"Amazon"}), stats_by_target.get("cloud_providers")
     assert without_cloud_providers(stats_by_domain) == expected_stats_by_domain
     assert cloud_providers_ok(stats_by_domain, set()), stats_by_domain.get("cloud_providers")
