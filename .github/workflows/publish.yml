@@ -31,8 +31,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/tests.yml # zizmor: ignore[self-repository]
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   docker-tests:
     needs: check

@@ -5,9 +5,6 @@ on:
       - dev
   pull_request:
   workflow_call:
-    secrets:
-      CODECOV_TOKEN:
-        required: false
 
 permissions:
   contents: read
@@ -25,5 +22,3 @@ jobs:
       pytest-args: --reruns 2 --disable-warnings --log-cli-level=INFO --cov-report xml:cov.xml --cov=bbot_server .
       env: '{"NO_COLOR": "true"}'
       coverage: true
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
