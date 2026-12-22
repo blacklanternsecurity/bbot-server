@@ -48,7 +48,7 @@ class EventCTL(BaseBBCTL):
         table.add_column("Tags")
         table.add_column("Timestamp", style=self.DARK_COLOR)
         for event in event_list:
-            event_data = event.data if event.data else self.orjson.dumps(event.data_json).decode()
+            event_data = event.data if event.data else self.json_dumps(event.data_json).decode()
             event_data = event_data[:100] + "..." if len(event_data) > 100 else event_data
             table.add_row(
                 event.module,
@@ -77,7 +77,7 @@ class EventCTL(BaseBBCTL):
                 stream = open(file, "r")
             for line in stream:
                 try:
-                    json_event = self.orjson.loads(line)
+                    json_event = self.json.loads(line)
                     event = Event(**json_event)
                     yield event
                 except Exception as e:
@@ -102,7 +102,7 @@ class EventCTL(BaseBBCTL):
             timestamp = self.timestamp_to_human(e.timestamp)
             timestamp = f"[[{self.DARK_COLOR}]{timestamp}[/{self.DARK_COLOR}]]"
             event_type = f"[{self.COLOR}]{e.type}[/{self.COLOR}]"
-            event_data = e.data if e.data else self.orjson.dumps(e.data_json).decode()
+            event_data = e.data if e.data else self.json_dumps(e.data_json).decode()
             event_data = event_data[:100] + "..." if len(event_data) > 100 else event_data
             event_data = f"[bold]{event_data}[/bold]"
             event_tags = ", ".join(sorted(e.tags))

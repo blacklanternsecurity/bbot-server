@@ -1,4 +1,4 @@
-import orjson
+import json
 import asyncio
 import inspect
 import logging
@@ -14,6 +14,7 @@ from bbot.scanner.dispatcher import Dispatcher
 from bbot.constants import get_scan_status_code, get_scan_status_name, SCAN_STATUS_NOT_STARTED, SCAN_STATUS_FAILED
 
 from bbot_server.errors import BBOTServerValueError
+from bbot_server.utils.misc import json_dumps
 from bbot_server.utils.async_utils import async_to_sync_class
 from bbot_server.modules.agents.agents_models import AgentResponse
 
@@ -244,7 +245,7 @@ class BBOTAgent:
                         await self.gratuitous_status_update()
 
                         async for message in websocket:
-                            message = orjson.loads(message)
+                            message = json.loads(message)
                             self.log.debug(f"Agent got message: {message}")
 
                             try:
@@ -276,7 +277,7 @@ class BBOTAgent:
                                 response = AgentResponse(request_id=request_id, error=error)
 
                             self.log.debug(f"Agent {self.name} sending response: {response}")
-                            await websocket.send(orjson.dumps(response.model_dump()))
+                            await websocket.send(json_dumps(response.model_dump()))
 
                 except websockets.ConnectionClosed:
                     self.log.error("Connection closed, attempting to reconnect...")
@@ -322,7 +323,7 @@ class BBOTAgent:
                 self.log.error(f"Error getting scan status detail: {e}")
                 self.log.error(traceback.format_exc())
         agent_status = AgentResponse(response=status)
-        await self.websocket.send(orjson.dumps(agent_status.model_dump()))
+        await self.websocket.send(json_dumps(agent_status.model_dump()))
 
     def _patch_scan(self, scan):
         """

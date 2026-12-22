@@ -1,4 +1,4 @@
-import orjson
+import json
 import inspect
 import logging
 import asyncio
@@ -343,7 +343,7 @@ class WebsocketStreamIncomingRoute(BaseServerRoute):
                 try:
                     while True:
                         message = await websocket.receive_bytes()
-                        message = orjson.loads(message)
+                        message = json.loads(message)
                         message = self.response_model(**message)
                         yield message
                 except WebSocketDisconnect:

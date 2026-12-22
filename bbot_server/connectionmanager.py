@@ -1,4 +1,4 @@
-import orjson
+import json
 import asyncio
 import logging
 import traceback
@@ -8,6 +8,7 @@ from contextlib import suppress
 from starlette.websockets import WebSocketDisconnect, WebSocket
 
 from bbot_server.modules.agents.agent import VALID_AGENT_COMMANDS
+from bbot_server.utils.misc import json_dumps
 from bbot_server.modules.agents.agents_models import AgentCommand, AgentResponse
 
 
@@ -44,7 +45,7 @@ class ConnectionManager:
                 try:
                     # Wait for responses from agent
                     message = await websocket.receive_bytes()
-                    message = orjson.loads(message)
+                    message = json.loads(message)
                     message = AgentResponse(**message)
                     # If this is a response to a pending request, resolve it
                     try:
@@ -112,8 +113,8 @@ class ConnectionManager:
 
             # send the command to the agent
             try:
-                # Serialize with orjson first
-                message_bytes = orjson.dumps(json_message)
+                # Serialize to JSON bytes first
+                message_bytes = json_dumps(json_message)
                 # Use send_bytes instead of send_json
                 await agent_websocket.send_bytes(message_bytes)
             except Exception as e:

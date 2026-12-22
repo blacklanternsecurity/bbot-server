@@ -1,4 +1,4 @@
-import orjson
+import json
 import asyncio
 import traceback
 from contextlib import suppress
@@ -71,7 +71,7 @@ class RedisMessageQueue(BaseMessageQueue):
                 if data is None:
                     return None
 
-            return orjson.loads(data)
+            return json.loads(data)
         except asyncio.TimeoutError:
             raise TimeoutError(f"Failed to fetch message from {subject}")
 
@@ -178,7 +178,7 @@ class RedisMessageQueue(BaseMessageQueue):
         """
         for message_id, message in messages:
             message = message.get(b"data") or message.get("data")
-            message = orjson.loads(message)
+            message = json.loads(message)
             try:
                 await callback(message)
             except Exception as e:

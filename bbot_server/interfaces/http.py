@@ -1,6 +1,6 @@
 import httpx
 import string
-import orjson
+import json
 import typing
 import asyncio
 import traceback
@@ -137,7 +137,7 @@ class http(BaseInterface):
                         line, buffer = buffer.split(b"\n", 1)
                         if line.strip():  # Skip empty lines
                             try:
-                                decoded_json = orjson.loads(line)
+                                decoded_json = json.loads(line)
                                 model_obj = _route.response_model(**decoded_json)
                                 yield model_obj
                             except Exception as e:
@@ -147,7 +147,7 @@ class http(BaseInterface):
                 # Process any remaining data in the buffer after the stream ends
                 if buffer.strip():
                     try:
-                        decoded_json = orjson.loads(buffer)
+                        decoded_json = json.loads(buffer)
                         model_obj = _route.response_model(**decoded_json)
                         yield model_obj
                     except Exception as e:
@@ -165,7 +165,7 @@ class http(BaseInterface):
         try:
             async for websocket in connect(_url, additional_headers={bbcfg.auth_header: str(bbcfg.get_api_key())}):
                 async for message in websocket:
-                    decoded_json = orjson.loads(message)
+                    decoded_json = json.loads(message)
                     model_obj = _route.response_model(**decoded_json)
                     yield model_obj
         except asyncio.CancelledError:

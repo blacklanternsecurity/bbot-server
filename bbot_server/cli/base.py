@@ -8,7 +8,7 @@ from typing import Annotated  # noqa
 from functools import cached_property, wraps
 
 from bbot_server.config import BBOT_SERVER_CONFIG as bbcfg
-from bbot_server.utils.misc import timestamp_to_human, seconds_to_human
+from bbot_server.utils.misc import timestamp_to_human, seconds_to_human, json_dumps
 
 
 # decorator to register valid agent commands
@@ -45,7 +45,7 @@ class BaseBBCTL:
 
     # imports for convenience
     import sys
-    import orjson
+    import json
     from rich.table import Table
     from bbot_server.cli.themes import COLOR, DARK_COLOR
     from bbot_server.errors import BBOTServerError, BBOTServerValueError, BBOTServerNotFoundError
@@ -186,7 +186,7 @@ class BaseBBCTL:
         if colorize:
             self.stdout.print(self.highlight_json(json.dumps(model.model_dump(), indent=2)))
         else:
-            self.print_raw_line(self.orjson.dumps(model.model_dump()))
+            self.print_raw_line(self.json_dumps(model.model_dump()))
 
     def print_json(self, data, colorize=False, **kwargs):
         """
@@ -195,7 +195,10 @@ class BaseBBCTL:
         if colorize:
             self.stdout.print(self.highlight_json(data, **kwargs))
         else:
-            self.print_raw_line(self.orjson.dumps(data))
+            self.print_raw_line(self.json_dumps(data))
+
+    def json_dumps(self, data):
+        return json_dumps(data)
 
     def print_raw_line(self, line):
         """

@@ -73,4 +73,4 @@ class AssetCTL(BaseBBCTL):
         target: Annotated[str, Option("--target", "-t", help="Filter stats by target ID or name")] = None,
     ):
         stats = self.bbot_server.get_stats(domain=domain, target_id=target)
-        self.print_raw_line(self.orjson.dumps(stats))
+        self.print_raw_line(self.json_dumps(stats))

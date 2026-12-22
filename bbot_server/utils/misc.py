@@ -1,4 +1,4 @@
-import orjson
+import json
 import logging
 import inspect
 from bson import ObjectId
@@ -6,7 +6,9 @@ from functools import wraps
 from types import UnionType
 from inspect import signature
 from pydantic import BaseModel, create_model
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
+from enum import Enum
+from uuid import UUID
 from typing import Any, Union, get_origin, get_args, get_type_hints, Annotated
 
 from bbot_server.errors import BBOTServerValueError
@@ -198,13 +200,26 @@ def timestamp_to_human(timestamp: float, include_hours: bool = True) -> str:
     return datetime.fromtimestamp(timestamp).strftime(format_str)
 
 
-def orjson_serializer(obj: Any) -> Any:
+def json_default(obj: Any) -> Any:
     """
-    Enable orjson to serialize Mongo's ObjectIds
+    Serialize the types orjson handled natively, plus Mongo's ObjectIds
     """
     if isinstance(obj, ObjectId):
         return str(obj)
-    return obj
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    if isinstance(obj, UUID):
+        return str(obj)
+    if isinstance(obj, Enum):
+        return obj.value
+    raise TypeError(f"Type is not JSON serializable: {type(obj).__name__}")
+
+
+def json_dumps(obj: Any) -> bytes:
+    """
+    Compact UTF-8 JSON bytes (stdlib replacement for orjson.dumps)
+    """
+    return json.dumps(obj, default=json_default, separators=(",", ":"), ensure_ascii=False).encode()
 
 
 def smart_encode(obj: Any) -> bytes:
@@ -216,7 +231,7 @@ def smart_encode(obj: Any) -> bytes:
     elif isinstance(obj, bytes):
         return obj
     else:
-        return orjson.dumps(obj, default=orjson_serializer)
+        return json_dumps(obj)
 
 
 def combine_pydantic_models(models, model_name, base_model=BaseModel):
