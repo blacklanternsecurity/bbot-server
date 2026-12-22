@@ -1,4 +1,4 @@
-import orjson
+import json
 import subprocess
 from time import sleep
 
@@ -61,7 +61,7 @@ def test_cli_assetctl(bbot_server_http, bbot_worker, bbot_out_file, bbot_events)
 
     # make sure the assets were created
     process = subprocess.run(BBCTL_COMMAND + ["asset", "list", "--json"], capture_output=True, text=True)
-    assets = [Asset(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    assets = [Asset(**json.loads(line)) for line in process.stdout.splitlines()]
     assert assets
     assert {a.host for a in assets} == scan1_expected_hosts
 
@@ -72,7 +72,7 @@ def test_cli_assetctl(bbot_server_http, bbot_worker, bbot_out_file, bbot_events)
 
     # make sure the assets were created
     process = subprocess.run(BBCTL_COMMAND + ["asset", "list", "--json"], capture_output=True, text=True)
-    assets = [Asset(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    assets = [Asset(**json.loads(line)) for line in process.stdout.splitlines()]
     assert assets
     assert {a.host for a in assets} == scan2_expected_hosts
 
@@ -118,7 +118,7 @@ def test_cli_assetctl(bbot_server_http, bbot_worker, bbot_out_file, bbot_events)
         text=True,
     )
     assert "Target created successfully" in process.stderr
-    target = orjson.loads(process.stdout)
+    target = json.loads(process.stdout)
 
     # wait for assets to be tagged with new target
     sleep(1)
@@ -135,9 +135,9 @@ def test_cli_assetctl(bbot_server_http, bbot_worker, bbot_out_file, bbot_events)
     process3 = subprocess.run(
         BBCTL_COMMAND + ["asset", "list", "--json", "--in-scope-only"], capture_output=True, text=True
     )
-    proc1_output = [orjson.loads(line) for line in process1.stdout.splitlines()]
-    proc2_output = [orjson.loads(line) for line in process2.stdout.splitlines()]
-    proc3_output = [orjson.loads(line) for line in process3.stdout.splitlines()]
+    proc1_output = [json.loads(line) for line in process1.stdout.splitlines()]
+    proc2_output = [json.loads(line) for line in process2.stdout.splitlines()]
+    proc3_output = [json.loads(line) for line in process3.stdout.splitlines()]
     proc1_hosts = {a["host"] for a in proc1_output}
     proc2_hosts = {a["host"] for a in proc2_output}
     proc3_hosts = {a["host"] for a in proc3_output}

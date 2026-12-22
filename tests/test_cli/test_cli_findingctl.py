@@ -1,4 +1,4 @@
-import orjson
+import json
 import subprocess
 from time import sleep
 
@@ -31,7 +31,7 @@ def test_cli_findingctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 4
-    findings = [Finding(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    findings = [Finding(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(findings) == 4
     assert {f.name for f in findings} == {"CVE-2024-12345", "CVE-2025-54321"}
     assert {f.host for f in findings} == {"www.evilcorp.com", "www2.evilcorp.com", "api.evilcorp.com"}
@@ -62,7 +62,7 @@ def test_cli_findingctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 2
-    findings = [Finding(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    findings = [Finding(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(findings) == 2
     assert {f.name for f in findings} == {"CVE-2025-54321"}
     assert {f.host for f in findings} == {"www2.evilcorp.com", "api.evilcorp.com"}
@@ -72,7 +72,7 @@ def test_cli_findingctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 2
-    findings = [Finding(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    findings = [Finding(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(findings) == 2
     assert {f.name for f in findings} == {"CVE-2024-12345", "CVE-2025-54321"}
     assert {f.host for f in findings} == {"www2.evilcorp.com"}
@@ -88,7 +88,7 @@ def test_cli_findingctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 4
-    findings = [Finding(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    findings = [Finding(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(findings) == 4
     assert {f.name for f in findings} == {"CVE-2024-12345", "CVE-2025-54321"}
     assert {f.host for f in findings} == {"www.evilcorp.com", "www2.evilcorp.com", "api.evilcorp.com"}
@@ -97,7 +97,7 @@ def test_cli_findingctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 2
-    findings = [Finding(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    findings = [Finding(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(findings) == 2
     assert {f.name for f in findings} == {"CVE-2024-12345", "CVE-2025-54321"}
     assert {f.host for f in findings} == {"www2.evilcorp.com"}
@@ -114,7 +114,7 @@ def test_cli_findingctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 2
-    findings = [Finding(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    findings = [Finding(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(findings) == 2
     assert {f.name for f in findings} == {"CVE-2024-12345", "CVE-2025-54321"}
     assert {f.host for f in findings} == {"www2.evilcorp.com"}

@@ -79,6 +79,8 @@ class EventCTL(BaseBBCTL):
                 try:
                     json_event = self.json.loads(line)
                     event = Event(**json_event)
+                    # reject what the server cannot serialize (e.g. a lone surrogate escape) so the line is skipped
+                    event.model_dump_json()
                     yield event
                 except Exception as e:
                     self.log.warning(f"Invalid event JSON: {line}: {e}")

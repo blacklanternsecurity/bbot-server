@@ -1,10 +1,11 @@
-import orjson
+import json
 import asyncio
 import traceback
 import websockets
 from contextlib import suppress
 from tests.test_applets.base import BaseAppletTest
 from bbot_server.modules.agents.agents_models import AgentCommand, AgentResponse
+from bbot_server.utils.misc import json_dumps
 
 from bbot_server.config import BBOT_SERVER_CONFIG as bbcfg
 
@@ -78,12 +79,12 @@ class TestAppletAgents(BaseAppletTest):
                     agent_url, additional_headers={bbcfg.auth_header: bbcfg.get_api_key()}
                 ):
                     gratuitous_status = AgentResponse(response={"agent_status": "READY", "scan_status": "NOT_RUNNING"})
-                    await websocket.send(orjson.dumps(gratuitous_status.model_dump()))
+                    await websocket.send(json_dumps(gratuitous_status.model_dump()))
 
                     while True:
                         # obligatory status command
                         status_command = await websocket.recv()
-                        status_command = orjson.loads(status_command)
+                        status_command = json.loads(status_command)
                         status_command = AgentCommand(**status_command)
 
                         assert status_command.command == "get_agent_status"
@@ -94,7 +95,7 @@ class TestAppletAgents(BaseAppletTest):
                             request_id=status_command.request_id,
                             response={"agent_status": "READY", "scan_status": "NOT_RUNNING"},
                         )
-                        await websocket.send(orjson.dumps(response.model_dump()))
+                        await websocket.send(json_dumps(response.model_dump()))
             except (asyncio.CancelledError, RuntimeError):
                 pass
             except BaseException:
