@@ -1,7 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 from fastapi.openapi.utils import get_openapi
-from fastapi.responses import RedirectResponse, ORJSONResponse
+from fastapi.responses import RedirectResponse, JSONResponse
 from fastapi import FastAPI, HTTPException, Depends, Request, WebSocket
 
 from bbot_server import modules  # noqa: F401
@@ -70,7 +70,7 @@ def make_app():
         lifespan=lifespan,
         root_path="/v1",
         openapi_tags=app_root.tags_metadata,
-        default_response_class=ORJSONResponse,
+        default_response_class=JSONResponse,
         dependencies=[Depends(api_key_dependency_http), Depends(api_key_dependency_websocket)],
         **app_kwargs,
     )

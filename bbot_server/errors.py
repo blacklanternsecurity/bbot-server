@@ -41,12 +41,12 @@ def handle_bbot_server_error(request, exc: Exception):
     """
     Catch BBOTServerErrors and transform them into appropriate FastAPI responses
     """
-    from fastapi.responses import ORJSONResponse
+    from fastapi.responses import JSONResponse
 
     status_code = exc.http_status_code
     error_message = str(exc)
     message = error_message if error_message else exc.default_message
-    return ORJSONResponse(
+    return JSONResponse(
         status_code=status_code,
         content={"error": message, "detail": getattr(exc, "detail", {})},
     )
