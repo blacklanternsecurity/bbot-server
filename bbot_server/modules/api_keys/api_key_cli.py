@@ -17,7 +17,7 @@ class APIKeyCTL(BaseBBCTL):
     ):
         valid_secrets = sorted(self.bbcfg.get_api_keys())
         if json:
-            self.print_raw_line(self.orjson.dumps(valid_secrets))
+            self.print_raw_line(self.json_dumps(valid_secrets))
             return
         table = self.Table()
         table.add_column("API Key", style=self.COLOR)

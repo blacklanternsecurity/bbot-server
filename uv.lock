@@ -5,10 +5,10 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
-    "python_full_version < '3.11' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
+    "python_full_version < '3.11' and sys_platform == 'win32'",
     "python_full_version < '3.11' and sys_platform != 'win32'",
 ]
 
@@ -236,7 +236,6 @@ dependencies = [
     { name = "jsondiff" },
     { name = "mcp" },
     { name = "omegaconf" },
-    { name = "orjson" },
     { name = "pymongo" },
     { name = "redis" },
     { name = "rich" },
@@ -270,7 +269,6 @@ requires-dist = [
     { name = "jsondiff", specifier = ">=2.2.1" },
     { name = "mcp", specifier = "==1.30.0" },
     { name = "omegaconf", specifier = ">=2.3.0,<3" },
-    { name = "orjson", specifier = ">=3.10.12" },
     { name = "pymongo", specifier = ">=4.18.3" },
     { name = "redis", specifier = ">=5.2.1" },
     { name = "rich", specifier = ">=13.9.4" },
@@ -671,7 +669,8 @@ name = "cloudcheck"
 version = "11.1.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version < '3.11'",
+    "python_full_version < '3.11' and sys_platform == 'win32'",
+    "python_full_version < '3.11' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b5/a7/ef40cc541c87615091321ac67042ce481e32215d93c37fd184fd999d2a0e/cloudcheck-11.1.0.tar.gz", hash = "sha256:6f6d7415fd62dd1dffeb171f603e4f25f451a856924f0b0e7d14851a2b888574", size = 4912429, upload-time = "2026-06-24T01:38:19.915Z" }
 wheels = [
@@ -764,7 +763,8 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
-    "python_full_version == '3.11.*'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
+    "python_full_version == '3.11.*' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7a/01/0139b2042e3bdd115ae0f771ccbac28df0a50594b60fc4c08df4cde78ea1/cloudcheck-11.2.1.tar.gz", hash = "sha256:6068689963b91e02fed97ead54cb42f444760b5e5bb1d9c629d565450bd732a0", size = 925011, upload-time = "2026-11-18T16:16:35.814Z" }
 wheels = [
@@ -820,19 +820,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/c9/86/6b93991b0e0f93daf5542885ee93dfd5aa2605551b7933110745f48673b6/cloudcheck-11.2.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:3e161c6b9720a585f4b9a9572f6ee772a3bb701573f8f54e669aaa21577cbf55", size = 4322215, upload-time = "2026-11-18T16:16:05.51Z" },
     { url = "https://files.pythonhosted.org/packages/5e/80/70b7f0880a57478a293ac7926694f3b771a0258920641e74d6f8b6f1f712/cloudcheck-11.2.1-cp314-cp314-win32.whl", hash = "sha256:ba26baa68ec4106fbf380830ca008b92caa89b890a4d1d818fdc344d40e7b212", size = 1352537, upload-time = "2026-11-18T16:16:07.319Z" },
     { url = "https://files.pythonhosted.org/packages/72/a4/15625119a2cf1641bee50076b60be5bdc9ba3cc7ea500e303bcc2f38ae4a/cloudcheck-11.2.1-cp314-cp314-win_amd64.whl", hash = "sha256:d058603e19b1698f2a0aa4aa51ac6fcc0afa1cfa363c0a4ad153d236e1ca628a", size = 1452300, upload-time = "2026-11-18T16:16:09.453Z" },
-    { url = "https://files.pythonhosted.org/packages/a5/f8/f3e94fe91d57ddc40ee77fa1336ed657b529032abaffa445f36a4021a2c3/cloudcheck-11.2.1-cp315-cp315-macosx_10_12_x86_64.whl", hash = "sha256:ac75521f9f1a3415ad23ba3dd8c75b89c908056e2ac54c2adad8cd023787c399", size = 1632238, upload-time = "2026-11-18T16:16:10.974Z" },
-    { url = "https://files.pythonhosted.org/packages/6c/3a/fe48ed1f24b7cc84ffe2fce35f6f5a522978b3d785c59844f825ff961b5e/cloudcheck-11.2.1-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:366948159042b38a147f877b8c7c53a317797957314f54f3c698b39c2da0c2de", size = 1606288, upload-time = "2026-11-18T16:16:13.186Z" },
-    { url = "https://files.pythonhosted.org/packages/4d/9c/07f5ce5a121245cfcfdc992d22e913c524782deafc549a3665786e799f59/cloudcheck-11.2.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f26d0215395b943ec955595e4940f885aa0d0296b1ca24c997460374641cf53d", size = 4256984, upload-time = "2026-11-18T16:16:14.979Z" },
-    { url = "https://files.pythonhosted.org/packages/c3/4e/40ed8735216fd8216f8821d93dda22d8cf95dc866cb45c6b245e5ce4cf39/cloudcheck-11.2.1-cp315-cp315-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:699221aa69f34fd2de9c62e492fafc29a2e6574e8ae6904aaa6d1ab23360f0b3", size = 3615863, upload-time = "2026-11-18T16:16:17.195Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/78/da92869277cc3f074ab3a3d84001003e49a47faf1dec1f73d14b93d33df2/cloudcheck-11.2.1-cp315-cp315-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:d04e4587b133821460e29410e38de65baa9e9a231b5c165f14154ebb8dc6f07c", size = 4195118, upload-time = "2026-11-18T16:16:19.156Z" },
-    { url = "https://files.pythonhosted.org/packages/1a/c2/52c8303a7266c4bc15a5e9ad630bdde19e9efdfdbab4a7b67944d0020ba1/cloudcheck-11.2.1-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:aa997a8ce0aceeadcfcc1ca483e775425125822fe103a049e9453da9880e3234", size = 4147176, upload-time = "2026-11-18T16:16:21.308Z" },
-    { url = "https://files.pythonhosted.org/packages/fa/ea/18328068cb57580bc03b9cbca8f1f9cec39ce78f74b7fa8b7230057b4055/cloudcheck-11.2.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:debe1883594775a48331acb5c0d01b1f2714b6a58d23073e490610acfd5470b3", size = 4037109, upload-time = "2026-11-18T16:16:23.072Z" },
-    { url = "https://files.pythonhosted.org/packages/9d/9d/be32bb07690f85e5ba52ce83f241a046579a6dce66df5af1c35d4b558abb/cloudcheck-11.2.1-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:8b7fa6f7c0b1b4e8c770fe36c27314bfb590d5b231f2e50654b8be6f2bfb4b1f", size = 4664714, upload-time = "2026-11-18T16:16:25.038Z" },
-    { url = "https://files.pythonhosted.org/packages/b5/da/0d85b75d90f759eb6f0eb3aac0179a5ca944a9ff8daf8318db33cba5ce54/cloudcheck-11.2.1-cp315-cp315-musllinux_1_2_armv7l.whl", hash = "sha256:51f1a38a4d803c063f5bbf8203f773fcc4d604deb1f2150950cdc62ea4af4203", size = 3951034, upload-time = "2026-11-18T16:16:26.902Z" },
-    { url = "https://files.pythonhosted.org/packages/9e/6c/8accc1614d175603be65f308b90aef7d91786a501db784bdd8bedd4f7020/cloudcheck-11.2.1-cp315-cp315-musllinux_1_2_i686.whl", hash = "sha256:20f1ed1c7f12be5c2bfb919decc435ccc0d0b64a84f28810157ca2d0640cc793", size = 4290800, upload-time = "2026-11-18T16:16:28.815Z" },
-    { url = "https://files.pythonhosted.org/packages/23/b4/c7286e55223c4e642d563d42426a17fa99b02c0d50327ae9acf1f982156c/cloudcheck-11.2.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:043e17e44ea95380ea8ec3092937a3d1e834b04024e6576401823fc37e33a07d", size = 4322104, upload-time = "2026-11-18T16:16:30.689Z" },
-    { url = "https://files.pythonhosted.org/packages/3a/04/6f7732b63573a59a5cf50d87c597dfbe82034152ab386a1568b229bc0795/cloudcheck-11.2.1-cp315-cp315-win32.whl", hash = "sha256:1d621fc78f2fb2a1bf64d5cc80b5a7aa466beeb781cffa5661da20dc08012c21", size = 1352380, upload-time = "2026-11-18T16:16:32.638Z" },
-    { url = "https://files.pythonhosted.org/packages/9e/4a/c5d0b89a30f1232ee3e8cdc195d26a82701d1a62765e34d2931a86c95be9/cloudcheck-11.2.1-cp315-cp315-win_amd64.whl", hash = "sha256:4c34db313eed916d351c57c1598b166c7efc3ce526da1cbb56650a014efc29e1", size = 1451673, upload-time = "2026-11-18T16:16:34.198Z" },
 ]
 
 [[package]]
@@ -2718,8 +2705,8 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1d/14/4669927e06631070edb968c78fdb6ce8992e27c9ab2cde4b3993e22ac7af/resolvelib-1.2.1.tar.gz", hash = "sha256:7d08a2022f6e16ce405d60b68c390f054efcfd0477d4b9bd019cc941c28fad1c", size = 24575, upload-time = "2025-10-11T01:07:44.582Z" }
@@ -2874,8 +2861,8 @@ resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'win32'",
+    "python_full_version == '3.11.*' and sys_platform == 'win32'",
     "python_full_version == '3.11.*' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz", hash = "sha256:4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12", size = 63948, upload-time = "2026-10-04T16:32:36.469Z" }

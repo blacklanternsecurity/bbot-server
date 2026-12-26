@@ -1,4 +1,4 @@
-import orjson
+import json
 import subprocess
 from time import sleep
 
@@ -33,7 +33,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 4
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(technologies) == 4
     assert {(t.netloc, t.technology) for t in technologies} == {
         ("t1.tech.evilcorp.com:80", "cpe:/a:apache:http_server:2.4.12"),
@@ -46,13 +46,13 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     command = BBCTL_COMMAND + ["technology", "list", "--domain", "evilcorp.net", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert technologies == []
     command = BBCTL_COMMAND + ["technology", "list", "--domain", "evilcorp.com", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 4
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(technologies) == 4
     assert {(t.technology, t.netloc) for t in technologies} == {
         ("cpe:/a:apache:http_server:2.4.12", "t1.tech.evilcorp.com:80"),
@@ -66,7 +66,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 2
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(technologies) == 2
     assert {(t.technology, t.netloc) for t in technologies} == {
         ("cpe:/a:apache:http_server:2.4.12", "t1.tech.evilcorp.com:80"),
@@ -87,7 +87,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
     assert len(process.stdout.splitlines()) == 3
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(technologies) == 3
     assert {(t.netloc, t.technology) for t in technologies} == {
         ("t1.tech.evilcorp.com:80", "cpe:/a:apache:http_server:2.4.12"),
@@ -113,7 +113,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     command = BBCTL_COMMAND + ["technology", "list", "--domain", "evilcorp.com", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(technologies) == 4
     assert {(t.netloc, t.technology) for t in technologies} == {
         ("t1.tech.evilcorp.com:80", "cpe:/a:apache:http_server:2.4.12"),
@@ -124,7 +124,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     command = BBCTL_COMMAND + ["technology", "list", "--domain", "tech.evilcorp.com", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(technologies) == 4
     assert {(t.netloc, t.technology) for t in technologies} == {
         ("t1.tech.evilcorp.com:80", "cpe:/a:apache:http_server:2.4.12"),
@@ -135,7 +135,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     command = BBCTL_COMMAND + ["technology", "list", "--domain", "t1.tech.evilcorp.com", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(technologies) == 2
     assert {(t.netloc, t.technology) for t in technologies} == {
         ("t1.tech.evilcorp.com:80", "cpe:/a:apache:http_server:2.4.12"),
@@ -159,7 +159,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
         command = BBCTL_COMMAND + ["scan", "target", "list", "--json"]
         process = subprocess.run(command, capture_output=True, text=True)
         assert process.returncode == 0
-        targets = [Target(**orjson.loads(line)) for line in process.stdout.splitlines()]
+        targets = [Target(**json.loads(line)) for line in process.stdout.splitlines()]
         if len(targets) == 1:
             break
         sleep(0.5)
@@ -171,7 +171,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
         command = BBCTL_COMMAND + ["technology", "list", "--target", "evilcorp1", "--json"]
         process = subprocess.run(command, capture_output=True, text=True)
         assert process.returncode == 0
-        technologies = [Technology(**orjson.loads(line)) for line in process.stdout.splitlines()]
+        technologies = [Technology(**json.loads(line)) for line in process.stdout.splitlines()]
         if len(technologies) == 2 and {(t.netloc, t.technology) for t in technologies} == {
             ("t2.tech.evilcorp.com:443", "cpe:/a:apache:http_server:2.4.12"),
             ("t2.tech.evilcorp.com:443", "cpe:/a:microsoft:internet_information_services"),
@@ -199,7 +199,7 @@ def test_cli_technologyctl(bbot_server_http, bbot_worker, bbot_out_file):
     command = BBCTL_COMMAND + ["technology", "summarize", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    summary = [orjson.loads(line) for line in process.stdout.splitlines()]
+    summary = [json.loads(line) for line in process.stdout.splitlines()]
     assert len(summary) == 2
     apache_summary = [t for t in summary if t["technology"] == "cpe:/a:apache:http_server:2.4.12"]
     assert len(apache_summary) == 1

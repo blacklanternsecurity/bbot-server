@@ -1,5 +1,5 @@
 import shutil
-import orjson
+import json
 import pytest_asyncio
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
@@ -71,7 +71,7 @@ class DummyScan:
         out_file_text = out_file.read_text()
         # events are read back from the output file, not the live stream: bbot strips
         # dns_children etc. from in-memory events once their module consumers finish
-        events = [Event(**orjson.loads(line)) for line in out_file_text.splitlines() if line.strip()]
+        events = [Event(**json.loads(line)) for line in out_file_text.splitlines() if line.strip()]
         events.sort(key=lambda x: x.timestamp)
 
         return events, out_file_text

@@ -1,6 +1,6 @@
 import io
 import csv
-import orjson
+from bbot_server.utils.misc import json_dumps
 from typing import AsyncIterator, Dict
 
 
@@ -40,7 +40,7 @@ async def stream_csv(fieldnames: list[str], rows: AsyncIterator[Dict[str, str]])
         formatted_row = {}
         for k, v in row.items():
             if isinstance(v, (dict, list, tuple, set)):
-                formatted_row[k] = orjson.dumps(v).decode()
+                formatted_row[k] = json_dumps(v).decode()
             else:
                 formatted_row[k] = str(v)
         writer.writerow(formatted_row)

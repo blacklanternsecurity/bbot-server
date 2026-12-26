@@ -1,4 +1,4 @@
-import orjson
+import json
 import subprocess
 
 from bbot_server.modules.targets.targets_models import Target
@@ -32,7 +32,7 @@ def test_cli_targetctl(bbot_server_http):
     )
     assert process.returncode == 0
     assert "Target created successfully" in process.stderr
-    target = orjson.loads(process.stdout)
+    target = json.loads(process.stdout)
     assert target["name"] == "Target 1"
     assert set(target["target"]) == {"evilcorp.com", "evilcorp.net"}
 
@@ -55,7 +55,7 @@ def test_cli_targetctl(bbot_server_http):
     assert process.returncode == 0
     assert "Target created successfully" in process.stderr
     assert process.returncode == 0
-    target2 = orjson.loads(process.stdout)
+    target2 = json.loads(process.stdout)
     assert target2["name"] == "Target 2"
     assert set(target2["target"]) == {"evilcorp.org"}
 
@@ -64,7 +64,7 @@ def test_cli_targetctl(bbot_server_http):
     # list targets (json)
     process = subprocess.run(BBCTL_COMMAND + ["scan", "target", "list", "--json"], capture_output=True, text=True)
     assert process.returncode == 0
-    targets = [Target(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    targets = [Target(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(targets) == 2
     targets = {t.name: t for t in targets}
     assert set(targets["Target 1"].target) == {"evilcorp.com", "evilcorp.net"}
@@ -113,7 +113,7 @@ def test_cli_targetctl(bbot_server_http):
     # make sure target1 is gone
     process = subprocess.run(BBCTL_COMMAND + ["scan", "target", "list", "--json"], capture_output=True, text=True)
     assert process.returncode == 0
-    targets = [Target(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    targets = [Target(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(targets) == 1
     assert targets[0].name == "Target 2"
 
@@ -155,7 +155,7 @@ def test_cli_targetctl_append_seeds(bbot_server_http):
     )
     assert process.returncode == 0
     assert "Target created successfully" in process.stderr
-    target = orjson.loads(process.stdout)
+    target = json.loads(process.stdout)
     assert set(target["target"]) == {"evilcorp.com", "evilcorp.org"}
     assert target["seeds"] == ["extra-seed.com"]
     assert target["append_seeds"] is True
@@ -181,7 +181,7 @@ def test_cli_targetctl_append_seeds(bbot_server_http):
         text=True,
     )
     assert process.returncode == 0
-    target_no_append = orjson.loads(process.stdout)
+    target_no_append = json.loads(process.stdout)
     assert target_no_append["seeds"] == ["extra-seed.com"]
     assert target_no_append["append_seeds"] is False
     # seed_size should be just the explicit seeds (1)

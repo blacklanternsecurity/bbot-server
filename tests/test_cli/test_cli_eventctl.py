@@ -1,4 +1,4 @@
-import orjson
+import json
 import subprocess
 from time import sleep
 from pathlib import Path
@@ -40,7 +40,7 @@ def test_cli_events(bbot_server_http, bbot_worker, bbot_out_file, bbot_events):
 
     # make sure all the events made it into the database
     process = subprocess.run(BBCTL_COMMAND + ["event", "list", "--json"], capture_output=True, text=True)
-    out_events = [Event(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    out_events = [Event(**json.loads(line)) for line in process.stdout.splitlines()]
     assert out_events and len(out_events) == len(scan1_events)
 
     # ingest the other half from stdin
@@ -53,7 +53,28 @@ def test_cli_events(bbot_server_http, bbot_worker, bbot_out_file, bbot_events):
 
     # make sure all the events made it into the database
     process = subprocess.run(BBCTL_COMMAND + ["event", "list", "--json"], capture_output=True, text=True)
-    out_events = [Event(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    out_events = [Event(**json.loads(line)) for line in process.stdout.splitlines()]
     assert out_events and len(out_events) == len(scan1_events + scan2_events)
 
     json_file.unlink()
+
+
+def test_cli_ingest_skips_unserializable_line(bbot_server_http, bbot_worker, bbot_out_file):
+    # a line json.loads accepts but the server cannot serialize (lone surrogate escape) is skipped, not fatal
+    scan1_out_file, _ = bbot_out_file
+    good_lines = [line for line in scan1_out_file.splitlines() if line.strip()][:2]
+    good1, good2 = (json.loads(line) for line in good_lines)
+    bad = dict(good1, uuid=good1["uuid"].replace(good1["uuid"][-4:], "beef"), tags=["\ud800"])
+    stdin = "\n".join([json.dumps(good1), json.dumps(bad), json.dumps(good2)]) + "\n"
+    assert "\\ud800" in stdin
+
+    process = subprocess.run(BBCTL_COMMAND + ["event", "ingest"], input=stdin, capture_output=True, text=True)
+    assert process.returncode == 0
+    assert "Invalid event JSON" in process.stderr
+
+    sleep(INGEST_PROCESSING_DELAY)
+
+    process = subprocess.run(BBCTL_COMMAND + ["event", "list", "--json"], capture_output=True, text=True)
+    uuids = {json.loads(line)["uuid"] for line in process.stdout.splitlines()}
+    assert good1["uuid"] in uuids and good2["uuid"] in uuids
+    assert bad["uuid"] not in uuids

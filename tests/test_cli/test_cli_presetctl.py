@@ -1,4 +1,4 @@
-import orjson
+import json
 import subprocess
 
 from bbot_server.modules.presets.presets_models import Preset
@@ -29,7 +29,7 @@ debug: true
     )
     assert process.returncode == 0
     assert "Preset created successfully" in process.stderr
-    preset_dict = orjson.loads(process.stdout)
+    preset_dict = json.loads(process.stdout)
     assert preset_dict["name"] == "test preset"
     assert preset_dict["description"] == "test preset description"
     assert not "target" in preset_dict
@@ -39,7 +39,7 @@ debug: true
     command = BBCTL_COMMAND + ["scan", "preset", "list", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    presets = [Preset(preset=orjson.loads(line)) for line in process.stdout.splitlines()]
+    presets = [Preset(preset=json.loads(line)) for line in process.stdout.splitlines()]
     assert len(presets) == 1
     assert presets[0].name == "test preset"
     assert presets[0].description == "test preset description"
@@ -67,7 +67,7 @@ debug: true
     command = BBCTL_COMMAND + ["scan", "preset", "get", "test preset updated", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    preset = Preset(preset=orjson.loads(process.stdout))
+    preset = Preset(preset=json.loads(process.stdout))
     assert preset.name == "test preset updated"
     assert preset.description == "test preset description updated"
     # target should have been removed
@@ -98,14 +98,14 @@ debug: true
     )
     assert process.returncode == 0
     assert "Preset created successfully" in process.stderr
-    preset_json = orjson.loads(process.stdout)
+    preset_json = json.loads(process.stdout)
     assert preset_json["name"] == "test preset 2"
 
     # list presets
     command = BBCTL_COMMAND + ["scan", "preset", "list", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    presets = [Preset(preset=orjson.loads(line)) for line in process.stdout.splitlines()]
+    presets = [Preset(preset=json.loads(line)) for line in process.stdout.splitlines()]
     assert len(presets) == 2
     assert {p.name for p in presets} == {"test preset updated", "test preset 2"}
 
@@ -120,6 +120,6 @@ debug: true
     command = BBCTL_COMMAND + ["scan", "preset", "list", "--json"]
     process = subprocess.run(command, capture_output=True, text=True)
     assert process.returncode == 0
-    presets = [Preset(preset=orjson.loads(line)) for line in process.stdout.splitlines()]
+    presets = [Preset(preset=json.loads(line)) for line in process.stdout.splitlines()]
     assert len(presets) == 1
     assert presets[0].name == "test preset 2"

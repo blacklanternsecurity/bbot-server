@@ -55,7 +55,7 @@ class PresetCTL(BaseBBCTL):
     ):
         preset = self.bbot_server.get_preset(id)
         if json:
-            self.print_raw_line(self.orjson.dumps(preset.preset))
+            self.print_raw_line(self.json_dumps(preset.preset))
         else:
             self.print_pydantic_json(preset)
 
@@ -76,7 +76,7 @@ class PresetCTL(BaseBBCTL):
 
         if json:
             for preset in preset_list:
-                self.print_raw_line(self.orjson.dumps(preset.preset))
+                self.print_raw_line(self.json_dumps(preset.preset))
             return
 
         table = self.Table()

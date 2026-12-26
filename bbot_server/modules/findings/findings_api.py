@@ -194,7 +194,7 @@ class FindingsApplet(BaseApplet):
             description = f"Risk manually set to [bold]None[/bold] on [bold]{host}[/bold]"
         elif risk is not None:
             # Override to a specific float value
-            if risk < 0.0 or risk > 10.0:
+            if not 0.0 <= risk <= 10.0:
                 raise self.BBOTServerValueError("risk must be between 0.0 and 10.0")
             risk = round(risk, 1)
             update = {"risk": risk, "risk_override": True}

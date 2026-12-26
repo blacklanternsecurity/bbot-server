@@ -7,7 +7,6 @@ license = "AGPL-3.0"
 requires-python = ">=3.10,<3.15"
 dependencies = [
     "fastapi>=0.111.0",
-    "orjson>=3.10.12",
     "rich>=13.9.4",
     "cachetools>=7.2.7",
     "jsondiff>=2.2.1",

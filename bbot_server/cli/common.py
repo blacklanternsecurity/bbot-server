@@ -1,6 +1,6 @@
 import io
 import typer
-import orjson
+from bbot_server.utils.misc import json_dumps
 import logging
 import csv as csvlib
 from pydantic import BaseModel
@@ -11,7 +11,7 @@ log = logging.getLogger("bbot_server.cli.common")
 
 def pretty_format(data: Any) -> str:
     if isinstance(data, (dict, list)):
-        return orjson.dumps(data).decode()
+        return json_dumps(data).decode()
     return str(data)
 
 

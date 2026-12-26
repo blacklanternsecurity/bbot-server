@@ -1,4 +1,4 @@
-import orjson
+import json
 import subprocess
 from time import sleep
 
@@ -51,7 +51,7 @@ debug: true
     # get the target
     process = subprocess.run(BBCTL_COMMAND + ["scan", "target", "get", "thetarget"], capture_output=True, text=True)
     assert process.returncode == 0
-    target = orjson.loads(process.stdout)
+    target = json.loads(process.stdout)
     assert target["name"] == "thetarget"
 
     # create a preset
@@ -64,7 +64,7 @@ debug: true
     # get the preset
     process = subprocess.run(BBCTL_COMMAND + ["scan", "preset", "get", "thepreset"], capture_output=True, text=True)
     assert process.returncode == 0
-    preset = orjson.loads(process.stdout)
+    preset = json.loads(process.stdout)
     assert preset["name"] == "thepreset"
     assert preset["description"] == "thepreset description"
     assert preset["preset"]["debug"] == True
@@ -81,7 +81,7 @@ debug: true
     # list scans
     process = subprocess.run(BBCTL_COMMAND + ["scan", "list", "--json"], capture_output=True, text=True)
     assert process.returncode == 0
-    scans = [Scan(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    scans = [Scan(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(scans) == 1
     assert scans[0].name == "demonic_jimmy"
     assert str(scans[0].preset.id) == preset["id"]
@@ -91,7 +91,7 @@ debug: true
 
     for _ in range(120):
         process = subprocess.run(BBCTL_COMMAND + ["scan", "list", "--json"], capture_output=True, text=True, timeout=5)
-        scans = [Scan(**orjson.loads(line)) for line in process.stdout.splitlines()]
+        scans = [Scan(**json.loads(line)) for line in process.stdout.splitlines()]
         if scans[0].status == "FINISHED":
             break
     else:
@@ -107,7 +107,7 @@ debug: true
 
     process = subprocess.run(BBCTL_COMMAND + ["event", "list", "--json"], capture_output=True, text=True)
     assert process.returncode == 0
-    events = [Event(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    events = [Event(**json.loads(line)) for line in process.stdout.splitlines()]
     assert len(events) > 0
     assert "127.0.0.1" in [e.data for e in events]
 
@@ -139,7 +139,7 @@ def test_cli_scan_ingest(bbot_server_http, bbot_worker, bbot_out_file, bbot_even
 
     # make sure the scan run was created
     process = subprocess.run(BBCTL_COMMAND + ["scan", "list", "--json"], capture_output=True, text=True)
-    out_scan_runs = [Scan(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    out_scan_runs = [Scan(**json.loads(line)) for line in process.stdout.splitlines()]
     assert out_scan_runs and len(out_scan_runs) == 1
     assert {s.name for s in out_scan_runs} == {scan1_name}
 
@@ -150,7 +150,7 @@ def test_cli_scan_ingest(bbot_server_http, bbot_worker, bbot_out_file, bbot_even
 
     # make sure the scan run was created
     process = subprocess.run(BBCTL_COMMAND + ["scan", "list", "--json"], capture_output=True, text=True)
-    out_scan_runs = [Scan(**orjson.loads(line)) for line in process.stdout.splitlines()]
+    out_scan_runs = [Scan(**json.loads(line)) for line in process.stdout.splitlines()]
     assert out_scan_runs and len(out_scan_runs) == 2
     assert {s.name for s in out_scan_runs} == {scan1_name, scan2_name}
 

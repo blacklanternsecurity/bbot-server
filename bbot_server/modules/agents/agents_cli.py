@@ -32,7 +32,7 @@ class AgentCTL(BaseBBCTL):
 
         if json:
             for agent in agents:
-                self.sys.stdout.buffer.write(self.orjson.dumps(agent.model_dump()))
+                self.sys.stdout.buffer.write(self.json_dumps(agent.model_dump()))
             return
 
         if csv:
